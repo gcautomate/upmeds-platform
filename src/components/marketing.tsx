@@ -40,11 +40,11 @@ export function MarketingPage() {
       {/* header */}
       <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-          <span className="flex items-center gap-2.5">
-            <img src="/overdo-logo.svg" alt="overdo" className="h-8 w-8" />
-            <span className="leading-none">
-              <span className="block font-serif text-lg font-bold text-ink">meds<span className="mkt-accent">.</span></span>
-              <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-muted">by overdo.ai</span>
+          <span className="flex items-center gap-2">
+            <img src="/overdo-logo.svg" alt="overdo" className="h-7 w-7" />
+            <span className="flex items-baseline gap-1.5 leading-none">
+              <span className="font-serif text-xl font-bold text-ink">meds<span className="mkt-accent">.</span></span>
+              <span className="text-[0.62rem] font-medium uppercase tracking-[0.16em] text-muted">by overdo.ai</span>
             </span>
           </span>
           <a href="#preview" className="mkt-btn-primary shrink-0 rounded-full px-4 py-2.5 text-[0.8rem] font-semibold sm:px-5">

@@ -1,3 +1,4 @@
+import { bigInventory } from "../big-inventory";
 import type { TenantData, StockItem } from "../tenant-types";
 
 const pharmacy = {
@@ -76,6 +77,6 @@ export const aarogya: TenantData = {
     hoursRule: { sun: [600, 840], def: [540, 1290] },
   },
   pharmacist,
-  stock,
+  stock: bigInventory,
   complianceNotes,
 };

@@ -3,6 +3,7 @@ export type StockItem = {
   generic: string;
   manufacturer: string;
   pack: string;
+  category?: string;
   inStock: boolean;
   mrp: number;
   ptr?: number;

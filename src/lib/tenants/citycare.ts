@@ -1,3 +1,4 @@
+import { bigInventory } from "../big-inventory";
 import type { TenantData } from "../tenant-types";
 
 export const citycare: TenantData = {
@@ -33,18 +34,7 @@ export const citycare: TenantData = {
     photo: "/pharmacist.svg",
     onDutyHours: "Present at the counter during all opening hours",
   },
-  stock: [
-    { brand: "Dolo 650", generic: "Paracetamol 650 mg", manufacturer: "Micro Labs", pack: "15 tablets", inStock: true, mrp: 33.6, ptr: 24.1, ptc: 31.0 },
-    { brand: "Azithral 500", generic: "Azithromycin 500 mg", manufacturer: "Alembic", pack: "5 tablets", inStock: true, mrp: 132.4, ptr: 98.2, ptc: 126.0 },
-    { brand: "Pan-D", generic: "Pantoprazole 40 mg + Domperidone 30 mg", manufacturer: "Alkem", pack: "15 capsules", inStock: false, mrp: 215.0, ptr: 158.4, ptc: 205.0 },
-    { brand: "Allegra 120", generic: "Fexofenadine 120 mg", manufacturer: "Sanofi", pack: "10 tablets", inStock: true, mrp: 249.9, ptr: 187.3, ptc: 238.0 },
-    { brand: "Glycomet 500 SR", generic: "Metformin 500 mg SR", manufacturer: "USV", pack: "20 tablets", inStock: true, mrp: 44.5, ptr: 31.8, ptc: 42.0 },
-    { brand: "Augmentin 625 Duo", generic: "Amoxicillin 500 mg + Clavulanic acid 125 mg", manufacturer: "GSK", pack: "10 tablets", inStock: true, mrp: 223.4, ptr: 169.7, ptc: 212.0 },
-    { brand: "Benadryl Cough Syrup", generic: "Diphenhydramine + Ammonium chloride", manufacturer: "J&J", pack: "150 ml", inStock: true, mrp: 148.0, ptr: 109.5, ptc: 140.0 },
-    { brand: "Shelcal 500", generic: "Calcium + Vitamin D3", manufacturer: "Torrent", pack: "15 tablets", inStock: true, mrp: 110.5, ptr: 79.8, ptc: 104.0 },
-    { brand: "Volini Gel", generic: "Diclofenac diethylamine gel", manufacturer: "Sun Pharma", pack: "75 g", inStock: true, mrp: 195.0, ptr: 142.2, ptc: 185.0 },
-    { brand: "Electral ORS", generic: "Oral rehydration salts", manufacturer: "FDC", pack: "21.8 g sachet", inStock: true, mrp: 24.0, ptr: 16.9, ptc: 22.5 },
-  ],
+  stock: bigInventory,
   complianceNotes: [
     { title: "Licence displayed at premises", text: "The original drug licence is displayed at the licensed premises and is available for inspection by the licensing authority." },
     { title: "Registered pharmacist present", text: "A registered pharmacist supervises the sale of medicines at all times the store is open, as required under the Drugs and Cosmetics Rules." },

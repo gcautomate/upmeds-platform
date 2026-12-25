@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { getTenant } from "@/lib/tenants";
 import { StockTable } from "@/components/stock-table";
+import { InventoryExplorer } from "@/components/inventory-explorer";
 import { Reveal } from "@/components/reveal";
 import { OpenNowBadge } from "@/components/open-now";
 import { Accordion } from "@/components/faq";
@@ -187,7 +188,7 @@ export default async function Home() {
             Last updated · {pharmacy.stockLastUpdated}
           </p>
         </div>
-        <StockTable items={stock} />
+        <InventoryExplorer items={stock} />
         <p className="mt-5 text-sm leading-relaxed text-muted">
           Availability changes through the day. If a medicine shows as out of stock — or is not
           listed — call or WhatsApp before visiting; we can usually arrange it within a day.

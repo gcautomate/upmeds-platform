@@ -196,9 +196,12 @@ export function MarketingPage() {
       {/* footer */}
       <footer className="border-t border-black/10 bg-black py-9 text-white/60">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-5 sm:px-8">
-          <span className="flex items-center gap-2.5">
-            <img src="/overdo-logo.svg" alt="" className="h-7 w-7 invert" />
-            <span className="font-serif text-base font-semibold text-white">meds.overdo.ai</span>
+          <span className="flex items-center gap-2">
+            <img src="/overdo-logo.svg" alt="" className="h-8 w-8 invert self-center" />
+            <span className="flex flex-col justify-center leading-none">
+              <span className="font-serif text-xl font-bold text-white">meds<span className="text-amber-400">.</span></span>
+              <span className="mt-0.5 text-[0.55rem] font-medium uppercase tracking-[0.18em] text-white/50">by overdo.ai</span>
+            </span>
           </span>
           <p className="max-w-md text-xs leading-relaxed">
             Built to the UP FSDA pharmacy-website directions reported under circular FSDA/OC/2026-27/3208.

@@ -10,9 +10,10 @@ export default function TunePage() {
   const [tracking, setTracking] = useState(21); // letterspacing in 0.01em units
   const [offset, setOffset] = useState(0); // horizontal offset of byline, px
   const [iconGap, setIconGap] = useState(8);
+  const [nudge, setNudge] = useState(0);
   const [sent, setSent] = useState(false);
 
-  const settings = { iconSize, medsSize, gap, bySize, tracking, offset, iconGap };
+  const settings = { iconSize, medsSize, gap, bySize, tracking, offset, iconGap, nudge };
 
   async function send() {
     try {
@@ -46,7 +47,7 @@ export default function TunePage() {
         <div className="rounded-2xl bg-white p-8 shadow-sm border border-black/10">
           <span className="flex items-center" style={{ gap: iconGap }}>
             <img src="/overdo-logo.svg" alt="" style={{ width: iconSize, height: iconSize }} className="self-center" />
-            <span className="flex flex-col justify-center">
+            <span className="flex flex-col justify-center" style={{ transform: `translateY(${nudge}px)` }}>
               <span className="font-serif font-bold text-ink" style={{ fontSize: medsSize, lineHeight: 0.95 }}>
                 meds<span className="mkt-accent">.</span>
               </span>
@@ -59,7 +60,7 @@ export default function TunePage() {
         <div className="mt-3 rounded-2xl bg-black p-8">
           <span className="flex items-center" style={{ gap: iconGap }}>
             <img src="/overdo-logo.svg" alt="" style={{ width: iconSize, height: iconSize }} className="invert self-center" />
-            <span className="flex flex-col justify-center">
+            <span className="flex flex-col justify-center" style={{ transform: `translateY(${nudge}px)` }}>
               <span className="font-serif font-bold text-white" style={{ fontSize: medsSize, lineHeight: 0.95 }}>
                 meds<span style={{ color: "#fbbf24" }}>.</span>
               </span>
@@ -74,12 +75,13 @@ export default function TunePage() {
       {/* sliders */}
       <div className="mx-auto mt-6 grid max-w-md gap-3">
         <Slider label="Icon size" val={iconSize} set={setIconSize} min={20} max={48} unit="px" />
-        <Slider label="meds font size" val={medsSize} set={setMedsSize} min={14} max={32} unit="px" />
-        <Slider label="Gap: meds ↔ overdo.ai" val={gap} set={setGap} min={-2} max={10} unit="px" />
-        <Slider label="byline font size" val={bySize} set={setBySize} min={5} max={14} unit="px" />
-        <Slider label="byline letter spacing" val={tracking} set={setTracking} min={0} max={45} unit="%em" />
-        <Slider label="byline shift right" val={offset} set={setOffset} min={-10} max={60} unit="px" />
-        <Slider label="icon ↔ text gap" val={iconGap} set={setIconGap} min={2} max={20} unit="px" />
+        <Slider label='"meds" font size' val={medsSize} set={setMedsSize} min={14} max={32} unit="px" />
+        <Slider label="Vertical gap between meds and by-line" val={gap} set={setGap} min={-2} max={10} unit="px" />
+        <Slider label='"by overdo.ai" SIZE' val={bySize} set={setBySize} min={5} max={14} unit="px" />
+        <Slider label='"by overdo.ai" letter spacing' val={tracking} set={setTracking} min={0} max={45} unit="%em" />
+        <Slider label='"by overdo.ai" shift right' val={offset} set={setOffset} min={-10} max={60} unit="px" />
+        <Slider label="Space between icon and text" val={iconGap} set={setIconGap} min={2} max={20} unit="px" />
+        <Slider label="Text up/down nudge (if centering looks off)" val={nudge} set={setNudge} min={-8} max={8} unit="px" />
       </div>
 
       <button onClick={send} className="mx-auto mt-6 block w-full max-w-md rounded-full bg-black py-4 text-center text-sm font-bold text-white">

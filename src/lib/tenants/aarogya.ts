@@ -68,7 +68,7 @@ const complianceNotes = [
 
 export const aarogya: TenantData = {
   slug: "aarogya",
-  siteUrl: "https://aarogya.upmeds.in",
+  siteUrl: "https://aarogya.meds.overdo.ai",
   pharmacy: {
     ...pharmacy,
     serviceArea: "Hazratganj and central Lucknow",

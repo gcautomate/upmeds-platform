@@ -11,7 +11,7 @@ const tenants: Record<string, TenantData> = {
 const domainMap: Record<string, string> = {};
 
 // Parent domains whose first subdomain label is the tenant slug.
-const parentDomains = ["upmeds.in", "sites.overdo.ai"];
+const parentDomains = ["meds.overdo.ai", "sites.overdo.ai"];
 
 export const defaultTenant = "aarogya";
 

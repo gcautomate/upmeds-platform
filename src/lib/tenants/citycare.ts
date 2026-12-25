@@ -2,7 +2,7 @@ import type { TenantData } from "../tenant-types";
 
 export const citycare: TenantData = {
   slug: "citycare",
-  siteUrl: "https://citycare.upmeds.in",
+  siteUrl: "https://citycare.meds.overdo.ai",
   pharmacy: {
     registeredName: "City Care Pharmacy",
     tradeName: "City Care Medicos",

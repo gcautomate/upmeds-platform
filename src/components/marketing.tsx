@@ -70,7 +70,7 @@ export function MarketingPage() {
               <a href="#preview" className="mkt-btn-primary rounded-full px-8 py-4 text-[0.95rem] font-bold">
                 Get your free preview →
               </a>
-              <a href="https://aarogya.meds.overdo.ai/" className="rounded-full border-2 border-ink/80 px-7 py-[0.9rem] text-[0.9rem] font-bold text-ink transition hover:bg-ink hover:text-white">
+              <a target="_blank" rel="noopener" href="https://aarogya.meds.overdo.ai/" className="rounded-full border-2 border-ink/80 px-7 py-[0.9rem] text-[0.9rem] font-bold text-ink transition hover:bg-ink hover:text-white">
                 See it live
               </a>
             </div>
@@ -138,7 +138,7 @@ export function MarketingPage() {
           <div>
             <h2 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl">Even 1,000+ medicines.<br />Patients find theirs in seconds.</h2>
             <p className="mt-4 max-w-md text-lg text-muted">Type. Tap. Done — stock, price, availability. Live for your store within 24 hours.</p>
-            <a href="https://aarogya.meds.overdo.ai/" className="mt-6 inline-block rounded-full bg-black px-7 py-3.5 text-sm font-bold text-white transition hover:bg-neutral-800">
+            <a target="_blank" rel="noopener" href="https://aarogya.meds.overdo.ai/" className="mt-6 inline-block rounded-full bg-black px-7 py-3.5 text-sm font-bold text-white transition hover:bg-neutral-800">
               Try the live demo →
             </a>
           </div>

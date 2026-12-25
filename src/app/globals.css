@@ -82,3 +82,23 @@ input.stock-search:focus {
   border-color: var(--pine);
   box-shadow: 0 0 0 3px rgba(12, 74, 54, 0.12);
 }
+
+/* ---- marketing funnel: overdo black/white/amber branding ---- */
+.mkt-hero {
+  background:
+    radial-gradient(50rem 26rem at 90% -10%, rgba(245, 158, 11, 0.14), transparent 60%),
+    radial-gradient(36rem 24rem at -8% 110%, rgba(0, 0, 0, 0.05), transparent 55%),
+    linear-gradient(170deg, #ffffff 0%, #faf8f4 100%);
+}
+.mkt-btn-primary {
+  background: #111;
+  color: #fff;
+  transition: background 0.2s;
+}
+.mkt-btn-primary:hover { background: #000; }
+.mkt-accent { color: #b45309; }
+.mkt-badge {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  color: #92400e;
+}

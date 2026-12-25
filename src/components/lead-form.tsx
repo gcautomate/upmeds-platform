@@ -64,7 +64,7 @@ export function LeadForm() {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="mt-1 rounded-full bg-pine px-8 py-4 text-[0.95rem] font-bold text-white transition hover:bg-pine-deep disabled:opacity-60"
+        className="mt-1 rounded-full bg-black px-8 py-4 text-[0.95rem] font-bold text-white transition hover:bg-neutral-800 disabled:opacity-60"
       >
         {state === "sending" ? "Sending…" : "Get my free website preview →"}
       </button>

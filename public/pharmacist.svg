@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#e8f3ee"/>
+  <circle cx="200" cy="170" r="80" fill="#b9d4c8"/>
+  <path d="M200 270c-95 0-150 62-150 150v80h300v-80c0-88-55-150-150-150z" fill="#b9d4c8"/>
+  <text x="200" y="470" text-anchor="middle" font-family="system-ui" font-size="17" fill="#0c4a36">Recent pharmacist photograph</text>
+</svg>

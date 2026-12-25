@@ -40,7 +40,7 @@ export default async function Home() {
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-pine text-lg font-bold text-white" aria-hidden>✚</span>
             <span className="leading-tight">
               <span className="block font-serif text-lg font-semibold text-ink">{pharmacy.tradeName}</span>
-              <span className="block text-[0.62rem] font-medium uppercase tracking-[0.22em] text-muted">
+              <span className="hidden text-[0.62rem] font-medium uppercase tracking-[0.22em] text-muted min-[420px]:block">
                 Licensed pharmacy · Uttar Pradesh
               </span>
             </span>
@@ -54,9 +54,9 @@ export default async function Home() {
           </nav>
           <a
             href={pharmacy.phoneHref}
-            className="rounded-full bg-pine px-5 py-2.5 text-[0.8rem] font-semibold text-white transition-colors hover:bg-pine-deep"
+            className="shrink-0 rounded-full bg-pine px-4 py-2.5 text-[0.8rem] font-semibold text-white transition-colors hover:bg-pine-deep sm:px-5"
           >
-            Call the store
+            <span className="sm:hidden">Call</span><span className="hidden sm:inline">Call the store</span>
           </a>
         </div>
       </header>
@@ -76,7 +76,7 @@ export default async function Home() {
             {pharmacy.registeredName}
           </h1>
           <p className="mt-5 max-w-xl text-lg font-light leading-relaxed text-white/80">
-            {"A licensed retail pharmacy serving "}{pharmacy.serviceArea}{" — medicines"}
+            A licensed retail pharmacy serving {pharmacy.serviceArea} — medicines
             dispensed only under a registered pharmacist, with licence details, stock and
             prices published here as directed by the Uttar Pradesh Food Safety and Drug
             Administration.
@@ -202,7 +202,11 @@ export default async function Home() {
             title="Hospital and in-patient price transparency"
             sub="For medicines supplied to in-patients, the FSDA directions expect disclosure of the Price to Retailer (PTR) and Price to Consumer (PTC) alongside MRP — so patients can see exactly what the pharmacy paid and what it charged."
           />
-          <StockTable items={stock.filter((i) => i.ptr != null)} hospitalMode />
+          <StockTable items={stock.filter((i) => i.ptr != null).slice(0, 25)} hospitalMode />
+          <p className="mt-3 text-sm text-muted">
+            Showing a sample of the full disclosure — the complete searchable list with PTR/PTC for every
+            medicine is published in the stock section above and at the counter.
+          </p>
           <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">
             PTR is the price at which the pharmacy procures the medicine; PTC is the price billed
             to the patient. These figures are published for transparency under the FSDA directions

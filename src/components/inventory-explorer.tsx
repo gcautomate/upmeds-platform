@@ -4,15 +4,15 @@ import { useMemo, useState } from "react";
 import type { StockItem } from "@/lib/tenant-types";
 
 function inr(n: number) {
-  return "₹" + n.toFixed(n % 1 === 0 ? 0 : 1);
+  return "\u20B9" + n.toFixed(n % 1 === 0 ? 0 : 1);
 }
 
-const PAGE = 60;
+const PER_PAGE = 10;
 
 export function InventoryExplorer({ items }: { items: StockItem[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string | null>(null);
-  const [showAll, setShowAll] = useState(false);
+  const [page, setPage] = useState(1);
 
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
@@ -37,7 +37,24 @@ export function InventoryExplorer({ items }: { items: StockItem[] }) {
   }, [items, query, category]);
 
   const inStockCount = useMemo(() => filtered.filter((i) => i.inStock).length, [filtered]);
-  const visible = showAll || query ? filtered.slice(0, 400) : filtered.slice(0, PAGE);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const current = Math.min(page, totalPages);
+  const visible = filtered.slice((current - 1) * PER_PAGE, current * PER_PAGE);
+
+  const go = (p: number) => {
+    setPage(Math.max(1, Math.min(totalPages, p)));
+  };
+
+  // compact page list: 1 … c-1 c c+1 … last
+  const pageList = useMemo(() => {
+    const out: (number | "…")[] = [];
+    const push = (v: number | "…") => { if (out[out.length - 1] !== v) out.push(v); };
+    for (let i = 1; i <= totalPages; i++) {
+      if (i === 1 || i === totalPages || Math.abs(i - current) <= 1) push(i);
+      else push("…");
+    }
+    return out;
+  }, [totalPages, current]);
 
   return (
     <div>
@@ -47,8 +64,8 @@ export function InventoryExplorer({ items }: { items: StockItem[] }) {
         <input
           type="search"
           value={query}
-          onChange={(e) => { setQuery(e.target.value); setShowAll(false); }}
-          placeholder="Type a medicine, salt, or manufacturer — e.g. Dolo, azithromycin, Cipla"
+          onChange={(e) => { setQuery(e.target.value); setPage(1); }}
+          placeholder="Search medicine, salt, or maker — e.g. Dolo, cipla"
           className="w-full rounded-2xl border border-pine/25 bg-white py-4 pl-13 pr-5 text-[0.95rem] text-ink shadow-sm outline-none transition focus:border-pine focus:ring-2 focus:ring-pine/20"
           aria-label="Search medicines"
         />
@@ -57,15 +74,15 @@ export function InventoryExplorer({ items }: { items: StockItem[] }) {
       {/* category chips */}
       <div className="mt-5 flex flex-wrap gap-2">
         <button
-          onClick={() => { setCategory(null); setShowAll(false); }}
+          onClick={() => { setCategory(null); setPage(1); }}
           className={`rounded-full px-4 py-1.5 text-[0.78rem] font-semibold transition ${!category ? "bg-pine text-white" : "border hairline bg-white text-muted hover:border-pine/40 hover:text-pine"}`}
         >
-          All · {items.length}
+          All · {items.length.toLocaleString("en-IN")}
         </button>
         {categories.map(([c, n]) => (
           <button
             key={c}
-            onClick={() => { setCategory(category === c ? null : c); setShowAll(false); }}
+            onClick={() => { setCategory(category === c ? null : c); setPage(1); }}
             className={`rounded-full px-4 py-1.5 text-[0.78rem] font-semibold transition ${category === c ? "bg-pine text-white" : "border hairline bg-white text-muted hover:border-pine/40 hover:text-pine"}`}
           >
             {c} · {n}
@@ -75,45 +92,87 @@ export function InventoryExplorer({ items }: { items: StockItem[] }) {
 
       {/* status line */}
       <p className="mt-5 text-sm text-muted" aria-live="polite">
-        <span className="font-semibold text-ink">{filtered.length.toLocaleString("en-IN")}</span> medicines
+        <span className="font-semibold text-ink">{filtered.length.toLocaleString("en-IN")}</span>{" "}medicines
         {query && <> matching <span className="font-semibold text-ink">&ldquo;{query}&rdquo;</span></>}
         {" · "}<span className="font-semibold text-emerald-700">{inStockCount.toLocaleString("en-IN")} in stock</span>
       </p>
 
-      {/* results */}
-      <ul className="mt-4 divide-y divide-black/[0.06] overflow-hidden rounded-2xl border hairline bg-white">
-        {visible.map((it, i) => (
-          <li key={it.brand + it.pack + i} className="flex flex-wrap items-center gap-x-5 gap-y-1 px-5 py-3.5">
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-medium text-ink">
-                {it.brand} <span className="font-normal text-muted">· {it.pack}</span>
-              </p>
-              <p className="truncate text-[0.82rem] text-muted">{it.generic} — {it.manufacturer}</p>
-            </div>
-            <span className={`rounded-full px-3 py-1 text-[0.68rem] font-bold uppercase tracking-wide ${it.inStock ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"}`}>
-              {it.inStock ? "In stock" : "Out of stock"}
-            </span>
-            <span className="w-16 text-right font-semibold text-ink">{inr(it.mrp)}</span>
-          </li>
-        ))}
-        {visible.length === 0 && (
-          <li className="px-5 py-10 text-center text-muted">
-            Nothing matches — call or WhatsApp the store; unlisted medicines can usually be arranged within a day.
-          </li>
-        )}
-      </ul>
+      {/* paginated table — scrolls sideways on narrow screens, never endless */}
+      <div className="mt-4 overflow-x-auto rounded-2xl border hairline bg-white">
+        <table className="w-full min-w-[640px] border-collapse text-left">
+          <thead>
+            <tr className="border-b hairline bg-mint/40 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-pine">
+              <th className="px-5 py-3">Medicine</th>
+              <th className="px-4 py-3">Salt / composition</th>
+              <th className="px-4 py-3">Manufacturer</th>
+              <th className="px-4 py-3">Availability</th>
+              <th className="px-5 py-3 text-right">MRP</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-black/[0.06]">
+            {visible.map((it, i) => (
+              <tr key={it.brand + it.pack + i} className="transition-colors hover:bg-mint/20">
+                <td className="px-5 py-3">
+                  <p className="font-medium text-ink">{it.brand}</p>
+                  <p className="text-[0.78rem] text-muted">{it.pack}</p>
+                </td>
+                <td className="px-4 py-3 text-[0.88rem] text-muted">{it.generic}</td>
+                <td className="px-4 py-3 text-[0.88rem] text-muted">{it.manufacturer}</td>
+                <td className="px-4 py-3">
+                  <span className={`inline-block rounded-full px-3 py-1 text-[0.66rem] font-bold uppercase tracking-wide ${it.inStock ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"}`}>
+                    {it.inStock ? "In stock" : "Out of stock"}
+                  </span>
+                </td>
+                <td className="px-5 py-3 text-right font-semibold text-ink">{inr(it.mrp)}</td>
+              </tr>
+            ))}
+            {visible.length === 0 && (
+              <tr>
+                <td colSpan={5} className="px-5 py-10 text-center text-muted">
+                  Nothing matches — call or WhatsApp the store; unlisted medicines can usually be arranged within a day.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
 
-      {!query && filtered.length > PAGE && !showAll && (
-        <button
-          onClick={() => setShowAll(true)}
-          className="mt-4 w-full rounded-xl border hairline bg-white py-3 text-sm font-semibold text-pine transition hover:bg-mint/50"
-        >
-          Show all {filtered.length.toLocaleString("en-IN")} medicines
-        </button>
+      {/* pagination */}
+      {totalPages > 1 && (
+        <nav className="mt-4 flex flex-wrap items-center justify-center gap-1.5" aria-label="Inventory pages">
+          <button
+            onClick={() => go(current - 1)}
+            disabled={current === 1}
+            className="rounded-lg border hairline bg-white px-4 py-2 text-sm font-semibold text-pine transition enabled:hover:bg-mint/50 disabled:opacity-40"
+          >
+            ← Prev
+          </button>
+          {pageList.map((p, i) =>
+            p === "…" ? (
+              <span key={"e" + i} className="px-1.5 text-muted">…</span>
+            ) : (
+              <button
+                key={p}
+                onClick={() => go(p)}
+                className={`min-w-9 rounded-lg px-3 py-2 text-sm font-semibold transition ${p === current ? "bg-pine text-white" : "border hairline bg-white text-muted hover:bg-mint/50 hover:text-pine"}`}
+                aria-current={p === current ? "page" : undefined}
+              >
+                {p}
+              </button>
+            )
+          )}
+          <button
+            onClick={() => go(current + 1)}
+            disabled={current === totalPages}
+            className="rounded-lg border hairline bg-white px-4 py-2 text-sm font-semibold text-pine transition enabled:hover:bg-mint/50 disabled:opacity-40"
+          >
+            Next →
+          </button>
+        </nav>
       )}
-      {query && filtered.length > 400 && (
-        <p className="mt-3 text-center text-sm text-muted">Showing first 400 — keep typing to narrow down.</p>
-      )}
+      <p className="mt-2 text-center text-[0.78rem] text-muted">
+        Page {current} of {totalPages} · {PER_PAGE} medicines per page
+      </p>
     </div>
   );
 }

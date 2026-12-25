@@ -15,6 +15,10 @@ const parentDomains = ["meds.overdo.ai", "sites.overdo.ai"];
 
 export const defaultTenant = "aarogya";
 
+export function tenantExists(slug: string): boolean {
+  return slug in tenants;
+}
+
 export function getTenant(slug: string): TenantData {
   return tenants[slug] ?? tenants[defaultTenant];
 }
@@ -28,6 +32,6 @@ export function tenantSlugFromHost(host: string): string {
       if (tenants[label]) return label;
     }
   }
-  // demo: ?store= handled in page; unknown hosts fall back to default
-  return defaultTenant;
+  // apex / unknown host = marketing funnel, not a store
+  return "";
 }

@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import type { Metadata } from "next";
-import { getTenant } from "@/lib/tenants";
+import { getTenant, tenantExists } from "@/lib/tenants";
+import { MarketingPage } from "@/components/marketing";
 import { StockTable } from "@/components/stock-table";
 import { InventoryExplorer } from "@/components/inventory-explorer";
 import { Reveal } from "@/components/reveal";
@@ -19,7 +20,15 @@ function SectionHeading({ title, sub }: { title: string; sub?: string }) {
 
 export async function generateMetadata(): Promise<Metadata> {
   const h = await headers();
-  const { pharmacy } = getTenant(h.get("x-tenant") ?? "");
+  const slug = h.get("x-tenant") ?? "";
+  if (!tenantExists(slug)) {
+    return {
+      title: "Your pharmacy website for ₹9,999 — UP FSDA compliance · meds.overdo.ai",
+      description: "The UP FSDA directions require every pharmacy in Uttar Pradesh to publish licence, pharmacist, stock and prices online by 1 Nov 2026. Get your compliant website — free preview first.",
+      robots: { index: true, follow: true },
+    };
+  }
+  const { pharmacy } = getTenant(slug);
   return {
     title: `${pharmacy.registeredName} — Licensed pharmacy, Uttar Pradesh`,
     description: `Licensed retail pharmacy in ${pharmacy.serviceArea}. Drug licence details, registered pharmacist credentials, weekly-updated medicine availability and prices — published as directed by the Uttar Pradesh Food Safety and Drug Administration.`,
@@ -29,7 +38,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const h = await headers();
-  const tenant = getTenant(h.get("x-tenant") ?? "");
+  const slug = h.get("x-tenant") ?? "";
+  if (!tenantExists(slug)) return <MarketingPage />;
+  const tenant = getTenant(slug);
   const { pharmacy, pharmacist, stock, complianceNotes } = tenant;
   return (
     <>

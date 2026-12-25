@@ -64,7 +64,7 @@ export function MarketingPage() {
               Your pharmacy.<br />Online. Compliant.<br /><span className="mkt-accent">Done for you.</span>
             </h1>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">
-              The government rule is already live. Your website can be too — in days.
+              The government rule is already live. Your website can be too — within 24 hours.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a href="#preview" className="mkt-btn-primary rounded-full px-8 py-4 text-[0.95rem] font-bold">
@@ -83,7 +83,7 @@ export function MarketingPage() {
               <img src="/demo-phone.png" alt="A real pharmacy compliance website on a phone" className="w-full" />
             </div>
             <div className="absolute -bottom-5 -left-6 rounded-2xl bg-white px-5 py-3 shadow-xl border border-black/5">
-              <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-muted">Live in days</p>
+              <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-muted">Live within 24 hours</p>
               <p className="font-serif text-lg font-semibold text-ink">Your store, like this</p>
             </div>
           </div>
@@ -137,7 +137,7 @@ export function MarketingPage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:py-16">
           <div>
             <h2 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl">Even 1,000+ medicines.<br />Patients find theirs in seconds.</h2>
-            <p className="mt-4 max-w-md text-lg text-muted">Type. Tap. Done — stock, price, availability.</p>
+            <p className="mt-4 max-w-md text-lg text-muted">Type. Tap. Done — stock, price, availability. Live for your store within 24 hours.</p>
             <a href="/?store=aarogya" className="mt-6 inline-block rounded-full bg-black px-7 py-3.5 text-sm font-bold text-white transition hover:bg-neutral-800">
               Try the live demo →
             </a>
@@ -169,7 +169,7 @@ export function MarketingPage() {
           <div className="grid gap-8 sm:grid-cols-3">
             {[
               ["1", "30 seconds", "Name, number, store, city. Below."],
-              ["2", "Same day", "We WhatsApp your preview link."],
+              ["2", "Within 24 hours", "We WhatsApp your preview link."],
               ["3", "Your call", "Love it? It's live. Don't? It's free."],
             ].map(([n, t, d]) => (
               <div key={n} className="text-center">

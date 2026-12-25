@@ -1,9 +1,5 @@
 import { LeadForm } from "@/components/lead-form";
 
-// Days left until the reported FSDA implementation date — honest urgency.
-const DEADLINE = new Date("2026-11-01T00:00:00+05:30");
-const daysLeft = Math.max(0, Math.ceil((DEADLINE.getTime() - Date.now()) / 86400000));
-
 export function MarketingPage() {
   return (
     <>
@@ -29,7 +25,7 @@ export function MarketingPage() {
       <section className="hero-band text-white">
         <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8 lg:pb-20 lg:pt-20">
           <p className="tag inline-block rounded-full border border-amber-300/40 bg-amber-300/10 px-4 py-1.5 text-amber-200">
-            {daysLeft} days left · UP FSDA deadline · 1 November 2026
+            In force since 1 November 2026 · UP FSDA pharmacy website directions
           </p>
           <h1 className="mt-6 max-w-3xl font-serif text-4xl font-medium leading-[1.12] sm:text-5xl lg:text-6xl">
             Welcome to the right side of the new pharmacy rule.
@@ -40,9 +36,9 @@ export function MarketingPage() {
             Getting compliant is genuinely simple — when someone does it for you. That is what we are here for.
           </p>
           <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-white/60">
-            Nobody wants questions from the drug inspector about why their store is not online yet —
-            and nobody should have to become a website expert to avoid them. You run your pharmacy;
-            we handle the rule.
+            The date has already passed — which means every week without your website is a week your store
+            is visibly on the wrong side of it. Nobody wants that conversation with the drug inspector,
+            and nobody should have to become a website expert to avoid it. You run your pharmacy; we handle the rule.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a href="#preview" className="rounded-full bg-white px-8 py-4 text-[0.95rem] font-bold text-pine-deep transition-colors hover:bg-mint">
@@ -59,12 +55,12 @@ export function MarketingPage() {
       {/* why waiting is the expensive option — honest FOMO */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
         <h2 className="max-w-2xl font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl">
-          The pharmacies that move early will have the easiest year
+          The pharmacies already compliant are having the easiest year
         </h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-3">
           {[
-            ["The rush is coming", "Uttar Pradesh has tens of thousands of licensed pharmacies, all needing the same thing before the same date. Every developer in the state will be booked solid in the final months — at whatever price they choose to name."],
-            ["The inspector will not wait", "The direction does not pause because a chemists' association is objecting to it. When an inspection happens, 'my website is being made' is a much harder conversation than showing it on your phone."],
+            ["The rush is coming", "Uttar Pradesh has tens of thousands of licensed pharmacies, all needing the same thing — and the date is already behind us. Every week more of them get compliant, and every developer in the state gets busier and more expensive."],
+            ["The inspector will not wait", "The direction does not pause because a chemists' association is objecting to it — it is already in force. When an inspection happens, 'my website is being made' is a much harder conversation than showing it on your phone."],
             ["Early looks good — to customers too", "The same page that satisfies the rule also shows patients your licence, your pharmacist, and your real stock. The first compliant pharmacy in your area earns trust the others will have to win back."],
           ].map(([t, d]) => (
             <div key={t} className="card rounded-2xl p-6">

@@ -43,7 +43,7 @@ export function MarketingPage() {
           <span className="flex items-center gap-2">
             <img src="/overdo-logo.svg" alt="overdo" className="h-8 w-8 self-center" />
             <span className="flex flex-col justify-center">
-              <span className="font-serif text-xl font-bold leading-[0.95] text-ink">meds<span className="mkt-accent">.</span></span>
+              <span className="font-serif text-xl font-bold leading-none text-ink">meds<span className="mkt-accent">.</span></span>
               <span className="-mt-px whitespace-nowrap text-[0.5rem] font-medium uppercase leading-none tracking-[0.21em] text-muted">by overdo.ai</span>
             </span>
           </span>

@@ -39,6 +39,7 @@ export default function TunePage() {
   return (
     <div className="min-h-screen bg-[#faf8f4] px-4 py-6 font-sans">
       <p className="text-center text-xs font-bold uppercase tracking-widest text-muted">Tune the lockup — then tap send</p>
+      <p className="mt-1 text-center text-[0.7rem] text-muted">Text is always auto-centered with the icon, at any size.</p>
 
       {/* live preview — light + dark */}
       <div className="mx-auto mt-5 max-w-md">

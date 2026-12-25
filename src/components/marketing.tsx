@@ -40,11 +40,11 @@ export function MarketingPage() {
       {/* header */}
       <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-          <span className="flex items-center gap-2">
-            <img src="/overdo-logo.svg" alt="overdo" className="h-8 w-8 self-center" />
+          <span className="flex items-center gap-2.5">
+            <img src="/overdo-logo.svg" alt="overdo" className="h-[33px] w-[33px] self-center" />
             <span className="flex flex-col justify-center">
-              <span className="font-serif text-xl font-bold leading-none text-ink">meds<span className="mkt-accent">.</span></span>
-              <span className="-mt-px whitespace-nowrap text-[0.5rem] font-medium uppercase leading-none tracking-[0.21em] text-muted">by overdo.ai</span>
+              <span className="font-serif text-[21px] font-bold leading-[0.95] text-ink">meds<span className="mkt-accent">.</span></span>
+              <span className="mt-px whitespace-nowrap text-[8px] font-medium uppercase leading-none tracking-[0.21em] text-muted">by overdo.ai</span>
             </span>
           </span>
           <a href="#preview" className="mkt-btn-primary shrink-0 rounded-full px-4 py-2.5 text-[0.8rem] font-semibold sm:px-5">
@@ -196,11 +196,11 @@ export function MarketingPage() {
       {/* footer */}
       <footer className="border-t border-black/10 bg-black py-9 text-white/60">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-5 sm:px-8">
-          <span className="flex items-center gap-2">
-            <img src="/overdo-logo.svg" alt="" className="h-8 w-8 invert self-center" />
+          <span className="flex items-center gap-2.5">
+            <img src="/overdo-logo.svg" alt="" className="h-[33px] w-[33px] invert self-center" />
             <span className="flex flex-col justify-center">
-              <span className="font-serif text-xl font-bold leading-[0.95] text-white">meds<span className="text-amber-400">.</span></span>
-              <span className="-mt-px whitespace-nowrap text-[0.5rem] font-medium uppercase leading-none tracking-[0.21em] text-white/50">by overdo.ai</span>
+              <span className="font-serif text-[21px] font-bold leading-[0.95] text-white">meds<span className="text-amber-400">.</span></span>
+              <span className="mt-px whitespace-nowrap text-[8px] font-medium uppercase leading-none tracking-[0.21em] text-white/50">by overdo.ai</span>
             </span>
           </span>
           <p className="max-w-md text-xs leading-relaxed">

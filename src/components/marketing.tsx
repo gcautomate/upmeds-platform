@@ -44,7 +44,7 @@ export function MarketingPage() {
             <img src="/overdo-logo.svg" alt="overdo" className="h-8 w-8 self-center" />
             <span className="flex flex-col justify-center">
               <span className="font-serif text-xl font-bold leading-[0.95] text-ink">meds<span className="mkt-accent">.</span></span>
-              <span className="ml-[3.4rem] -mt-px whitespace-nowrap text-[0.48rem] font-medium uppercase leading-none tracking-[0.12em] text-muted">by overdo.ai</span>
+              <span className="-mt-px whitespace-nowrap text-[0.5rem] font-medium uppercase leading-none tracking-[0.21em] text-muted">by overdo.ai</span>
             </span>
           </span>
           <a href="#preview" className="mkt-btn-primary shrink-0 rounded-full px-4 py-2.5 text-[0.8rem] font-semibold sm:px-5">
@@ -200,7 +200,7 @@ export function MarketingPage() {
             <img src="/overdo-logo.svg" alt="" className="h-8 w-8 invert self-center" />
             <span className="flex flex-col justify-center">
               <span className="font-serif text-xl font-bold leading-[0.95] text-white">meds<span className="text-amber-400">.</span></span>
-              <span className="ml-[3.4rem] -mt-px whitespace-nowrap text-[0.48rem] font-medium uppercase leading-none tracking-[0.12em] text-white/50">by overdo.ai</span>
+              <span className="-mt-px whitespace-nowrap text-[0.5rem] font-medium uppercase leading-none tracking-[0.21em] text-white/50">by overdo.ai</span>
             </span>
           </span>
           <p className="max-w-md text-xs leading-relaxed">
